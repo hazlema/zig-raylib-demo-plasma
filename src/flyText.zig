@@ -91,5 +91,5 @@ pub fn update(self: *flyText) void {
 
 // Draw the text
 pub fn draw(self: *const flyText) void {
-    rl.drawText(self.msg, @intFromFloat(self.position.x), @intFromFloat(self.position.y), 32, self.color);
+    rl.drawText(self.msg, @intFromFloat(self.position.x), @intFromFloat(self.position.y), self.fontSize, self.color);
 }

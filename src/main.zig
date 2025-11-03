@@ -83,6 +83,16 @@ pub fn isCollision(txt: []flyText) void {
                     std.debug.print("Objects collided: {s} and {s}\n", .{ source.msg, target.msg });
                     source.canCollide = false;
                     target.canCollide = false;
+
+                    source.fontSize -= 1;
+                    target.fontSize -= 1;
+
+					if (source.fontSize <= 10) { source.fontSize = 32; }
+					if (target.fontSize <= 10) { target.fontSize = 32; }
+
+                    source.computeDimensions();
+                    target.computeDimensions();
+
                     source.speed = flipSpeed(source.speed);
                     target.speed = flipSpeed(target.speed);
 
